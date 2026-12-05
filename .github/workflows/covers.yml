@@ -1,0 +1,36 @@
+name: Download cover video collab
+on:
+  push:
+    paths: ["collab/videos.json", ".github/workflows/covers.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download covers
+        run: |
+          pip install -q pillow
+          for ID in $(jq -r '.[][][0]' collab/videos.json); do
+            [ -f collab/img/$ID.jpg ] && continue
+            curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" "https://www.tiktok.com/@emimohamad/video/$ID" -o /tmp/p.html || continue
+            T=$(python3 -c "
+          import re,json,html
+          s=open('/tmp/p.html',encoding='utf-8',errors='ignore').read()
+          m=re.search(r'<meta[^>]+property=\"og:image\"[^>]+content=\"([^\"]+)\"',s)
+          if m: print(html.unescape(m.group(1)))
+          else:
+              m=re.search(r'\"(?:originCover|cover)\":\"(https:[^\"]+)\"',s)
+              print(json.loads('\"'+m.group(1)+'\"') if m else '')")
+            echo "$ID -> ${T:0:80}"
+            [ -n "$T" ] && curl -fsSL -A "Mozilla/5.0" "$T" -o /tmp/t.img && python3 -c "from PIL import Image; im=Image.open('/tmp/t.img').convert('RGB'); w=300; im.resize((w,int(im.height*w/im.width))).save('collab/img/$ID.jpg','JPEG',quality=80)" || echo "fail $ID"
+            sleep 2
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collab/img
+          git diff --cached --quiet || (git commit -m "Cover video collab" && git push)
