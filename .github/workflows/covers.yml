@@ -14,9 +14,9 @@ jobs:
         run: |
           pip install -q pillow
           mkdir -p collab/img
-          for ID in $(jq -r '.[][][0]' collab/videos.json); do
+          jq -r '.[][] | "\(.[0]) \(.[4] // "emimohamad")"' collab/videos.json | while read ID U; do
             [ -f collab/img/$ID.jpg ] && continue
-            curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" "https://www.tiktok.com/@emimohamad/video/$ID" -o /tmp/p.html || continue
+            curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" "https://www.tiktok.com/@$U/video/$ID" -o /tmp/p.html || continue
             T=$(python3 -c "
           import re,json,html
           s=open('/tmp/p.html',encoding='utf-8',errors='ignore').read()
