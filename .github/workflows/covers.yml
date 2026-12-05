@@ -13,6 +13,7 @@ jobs:
       - name: Download covers
         run: |
           pip install -q pillow
+          mkdir -p collab/img
           for ID in $(jq -r '.[][][0]' collab/videos.json); do
             [ -f collab/img/$ID.jpg ] && continue
             curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" "https://www.tiktok.com/@emimohamad/video/$ID" -o /tmp/p.html || continue
