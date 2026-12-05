@@ -18,6 +18,7 @@ jobs:
           R=$(curl -sSL -A "Mozilla/5.0" "https://www.tiktok.com/oembed?url=${URL}" || true)
           echo "oembed: ${R:0:600}"
           T=$(jq -r '.cover // empty' mancing/latest.json)
+          if [ -n "$T" ] && curl -fsSL -A "Mozilla/5.0" "$T" -o /tmp/t.img; then echo "cover ok"; GOT=1; else T=""; fi
           [ -z "$T" ] && T=$(echo "$R" | jq -r '.thumbnail_url // empty')
           if [ -z "$T" ]; then
             curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" "$FULL" -o /tmp/page.html || true
@@ -34,7 +35,7 @@ jobs:
             cat /tmp/meta.txt | head -c 600; echo
             T=$(sed -n 1p /tmp/meta.txt)
           fi
-          curl -fsSL -A "Mozilla/5.0" "$T" -o /tmp/t.img
+          [ -n "$GOT" ] || curl -fsSL -A "Mozilla/5.0" "$T" -o /tmp/t.img
           pip install -q pillow
           python3 -c "from PIL import Image; im=Image.open('/tmp/t.img').convert('RGB'); w=240; im.resize((w,int(im.height*w/im.width))).save('mancing/thumb.jpg','JPEG',quality=80)"
       - name: Commit if changed
