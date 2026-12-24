@@ -146,21 +146,28 @@ footer{text-align:center;color:#4f6764;font-size:11px;padding:36px 20px;line-hei
 .pv.g .pc{color:var(--or)}.pv.m .pc{color:var(--tl)}
 .pt{display:block;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15;margin-top:3px}
 @media(min-width:760px){.pvg{grid-template-columns:1fr 1fr;max-width:620px}}
-.promo{display:flex;align-items:center;gap:12px;height:76px;padding:0 16px;background:linear-gradient(90deg,#ff8a3d,#ffb347);color:#1a0c02}
-.promo img{width:62px;height:62px;border-radius:8px;object-fit:cover;object-position:center;flex:none;background:#1a0630}
-.promo .tx{min-width:0;flex:1}
-.promo .ad{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;background:#1a0c02;color:#ffb347;padding:2px 6px;border-radius:3px}
-.promo b{display:block;font-size:14px;font-weight:800;line-height:1.2;margin-top:3px}
-.promo .ds{display:block;font-size:12px;font-weight:600;line-height:1.25}
-.promo .go{flex:none;background:#1a0c02;color:#fff;font-size:12px;font-weight:700;padding:10px 13px;border-radius:999px;white-space:nowrap}
-@media(min-width:760px){.promo{justify-content:center}.promo .tx{flex:none}}
-.pick{top:142px}
-#pick,#terbaru{scroll-margin-top:142px}
+.promo{display:flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 14px;background:linear-gradient(90deg,#ff8a3d,#ffb347);color:#1a0c02;font-size:13px;white-space:nowrap}
+.promo .ad{font-size:9px;font-weight:800;letter-spacing:.12em;background:#1a0c02;color:#ffb347;padding:3px 6px;border-radius:3px}
+.promo b{font-weight:800}
+.promo u{text-decoration:none;font-weight:700;border-bottom:2px solid #1a0c02}
+.pick{top:106px}
+#pick,#terbaru{scroll-margin-top:108px}
+.pcard{display:block;position:relative;border-radius:10px;overflow:hidden;background:#1a0630;border:1px solid rgba(255,138,61,.55);color:#fff;text-decoration:none}
+.pcard img{display:block;width:100%;aspect-ratio:750/490;object-fit:cover}
+.pcard .ad{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;letter-spacing:.12em;background:#ff8a3d;color:#1a0c02;padding:4px 8px;border-radius:4px}
+.pcard .pb{display:flex;align-items:center;gap:12px;padding:14px;background:#12081f}
+.pcard b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.pcard .ds{display:block;font-size:12.5px;color:#cdbfe0;margin-top:3px}
+.pcard .go{margin-left:auto;flex:none;background:#ff8a3d;color:#1a0c02;font-size:14px;font-weight:800;padding:12px 16px;border-radius:999px;white-space:nowrap}
+.pwrap{padding-top:16px;padding-bottom:16px}
+.pwrap .pcard{max-width:560px;margin:0 auto}
+.pwrap+.hero{margin-top:0}.pwrap+.hero .vf{top:20px}.pwrap+.hero .tc{top:28px}
 </style></head><body>
-<nav class="tabs"><a class="promo" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><img src="img/promo-dubbingai.jpg" alt="Dubbing AI Earbuds" onerror="this.remove()"><span class="tx"><span class="ad">PROMO</span><b>Dubbing AI Earbuds</b><span class="ds">Tukar suara masa game</span></span><span class="go">Beli sini →</span></a><div class="w"><a class="rec" href="#tentang">REC</a><div class="tb">
+<nav class="tabs"><a class="promo" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><span class="ad">PROMO</span><b>Dubbing AI Earbuds</b><u>Beli sini →</u></a><div class="w"><a class="rec" href="#tentang">REC</a><div class="tb">
 <a href="#tentang" data-v="tentang">Tentang</a><a href="#emimohamad" data-v="emimohamad">Gadget</a><a href="#mancing" data-v="mancing">Mancing</a><a href="#collab" data-v="collab" class="k">Collab</a></div></div></nav>
 
 <div class="view" id="v-tentang">
+<div class="w pwrap"><a class="pcard" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><img src="img/promo-dubbingai.jpg" alt="Dubbing AI Earbuds"><span class="ad">PROMO</span><span class="pb"><span><b>Dubbing AI Earbuds</b><span class="ds">Tukar suara masa main game</span></span><span class="go">Beli sini →</span></span></a></div>
 <header class="hero"><div class="bg" style="background-image:url(img/pmsl.jpg)"></div><div class="vf"><span></span><span></span><span></span><span></span></div><div class="tc">4K · 60FPS · <span id="tcode">00:00:00</span></div>
 <div class="hx"><div class="w"><small class="ey">CREATOR · CASTER · ANGLER</small><h1>Emi<span>Mohamad</span></h1>
 <p>Content creator dari Malaysia — review gadget &amp; phone, caster esports PUBG Mobile, Honor of Kings &amp; MKL, dan kaki pancing hujung minggu.</p>
