@@ -172,19 +172,18 @@ footer{text-align:center;color:#4f6764;font-size:11px;padding:36px 20px;line-hei
 @keyframes flo{50%{transform:translateY(-3.5%) rotate(2deg)}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes ring{0%{transform:translate(-50%,-50%) scale(.1);opacity:1}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
-.ptag{position:absolute;z-index:5;top:50%;font-weight:800;line-height:1.15}
-.ptag.l{right:calc(50% + 62px);background:rgba(18,8,31,.88);border:1px solid #a855f7;color:#fff;font-size:13px;padding:8px 11px;border-radius:10px}
+.tagstage{z-index:5;pointer-events:none}
+.tagbox{position:absolute;left:0;right:0;margin:0 auto;translate:.6% 0;bottom:65%;height:calc(var(--h)*.35 - 70px);aspect-ratio:445/480}
+.ptag{position:absolute;pointer-events:auto;font-weight:800;line-height:1.15;white-space:nowrap}
+.ptag.l{right:90%;top:47%;background:rgba(18,8,31,.9);border:1px solid #a855f7;color:#fff;font-size:12.5px;padding:7px 9px;border-radius:10px}
 .ptag.l small{display:block;font-size:9px;letter-spacing:.14em;color:#ffb347;margin-bottom:3px}
-.ptag.r{left:calc(50% + 62px);background:var(--or);color:#1a0c02;font-size:13px;padding:13px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ptag.r{left:85%;top:82%;background:var(--or);color:#1a0c02;font-size:13px;padding:12px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 @keyframes tag{from{opacity:0;transform:translateY(14px) scale(.8)}}
 .hero .vf{height:272px}
 .tc em{font-style:normal}
 @media(max-width:899px){.hero .tc em{display:none}}
 @media(max-width:899px) and (max-height:700px){.hero .hx p{display:none}}
-.prow{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.prow .ptag{position:static}
-@media(max-width:899px){.stagebox~.ptag{display:none}}
-@media(min-width:900px){.prow{display:none}.stage{--h:max(187cqw,134cqh);left:70%;top:calc(345px - var(--h)*.355)}.pop{height:262px}.ptag.l{right:auto;left:calc(70% + 150px);top:52%;font-size:16px;padding:12px 16px}.ptag.r{left:calc(70% + 150px);top:calc(52% + 84px);font-size:16px;padding:16px 22px}}
+@media(min-width:900px){.stage{--h:max(187cqw,134cqh);left:70%;top:calc(345px - var(--h)*.355)}.pop,.tagbox{height:262px}.ptag.l{font-size:16px;padding:11px 14px;right:97%}.ptag.r{font-size:16px;padding:15px 20px;left:92%;top:78%}}
 @media(prefers-reduced-motion:reduce){.anim .pop,.anim .pop img,.anim .pop i,.anim .ptag{animation:none}}
 </style></head><body>
 <nav class="tabs"><a class="promo" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><span class="ad">PROMO</span><b>Dubbing AI Earbuds</b><u>Beli sini →</u></a><div class="w"><a class="rec" href="#tentang">REC</a><div class="tb">
@@ -193,9 +192,8 @@ footer{text-align:center;color:#4f6764;font-size:11px;padding:36px 20px;line-hei
 <div class="view" id="v-tentang">
 <header class="hero"><div class="bg stagebox"><div class="stage"><img class="s-bg" src="img/pmsl.jpg" alt="EmiMohamad di pentas PMSL">
 <a class="pop" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored" aria-label="Promo: beli Dubbing AI Earbuds"><i class="rays"></i><i class="glow"></i><i class="ring"></i><img src="img/earbuds.webp" alt="Dubbing AI Earbuds"></a>
-<img class="s-me" src="img/emi-depan.webp" alt=""></div></div>
-<a class="ptag l" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><small>PROMO</small>Dubbing AI<br>Earbuds</a><a class="ptag r" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored">Beli sini →</a><div class="vf"><span></span><span></span><span></span><span></span></div><div class="tc"><em>4K · 60FPS · </em><span id="tcode">00:00:00</span></div>
-<div class="hx"><div class="w"><div class="prow"><a class="ptag l" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><small>PROMO</small>Dubbing AI<br>Earbuds</a><a class="ptag r" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored">Beli sini →</a></div><small class="ey">CREATOR · CASTER · ANGLER</small><h1>Emi<span>Mohamad</span></h1>
+<img class="s-me" src="img/emi-depan.webp" alt=""></div><div class="stage tagstage"><div class="tagbox"><a class="ptag l" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored"><small>PROMO</small>Dubbing AI<br>Earbuds</a><a class="ptag r" href="https://shop.dubbingai.io/earbuds?utm_source=kol&amp;utm_medium=EmiMohamad" target="_blank" rel="noopener sponsored">Beli sini →</a></div></div></div><div class="vf"><span></span><span></span><span></span><span></span></div><div class="tc"><em>4K · 60FPS · </em><span id="tcode">00:00:00</span></div>
+<div class="hx"><div class="w"><small class="ey">CREATOR · CASTER · ANGLER</small><h1>Emi<span>Mohamad</span></h1>
 <p>Content creator dari Malaysia — review gadget &amp; phone, caster esports PUBG Mobile, Honor of Kings &amp; MKL, dan kaki pancing hujung minggu.</p>
 <div class="row"><a class="b1" href="#tentang" onclick="document.getElementById('terbaru').scrollIntoView({behavior:'smooth'});return false">▶ Tonton terbaru</a><a class="b2" href="#collab">Jom collab</a></div></div></div></header>
 <main class="w">
